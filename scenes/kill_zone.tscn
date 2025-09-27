@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://clw1kcbblkfon"]
+
+[sub_resource type="GDScript" id="GDScript_5csqv"]
+script/source = "extends Area2D
+
+@onready var timer = $Timer
+
+func _on_Area2D_body_entered(body: Node2D) -> void:
+	print(\"You died! Use your corpse as a foundation for the platforming!\")
+	timer.start()
+
+func _on_Timer_timeout() -> void:
+	get_tree().reload_current_scene()
+"
+
+[node name="kill zone" type="Area2D"]
+collision_mask = 2
+script = SubResource("GDScript_5csqv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

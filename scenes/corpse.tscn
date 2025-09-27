@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdymwq6ss8ekg"]
+
+[ext_resource type="Texture2D" uid="uid://dmi553ffljjw7" path="res://sprites/assitts/corpse.png" id="1_liquy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qqko8"]
+radius = 7.00576
+height = 53.9873
+
+[node name="Node2D" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 2)
+rotation = 1.56491
+shape = SubResource("CapsuleShape2D_qqko8")
+
+[node name="Corpse" type="Sprite2D" parent="."]
+position = Vector2(5, -5)
+texture = ExtResource("1_liquy")

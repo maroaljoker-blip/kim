@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://ocaclg4evyx"]
+
+[ext_resource type="Texture2D" uid="uid://c8skuflmlcge8" path="res://sprites/assitts/lava animation.png" id="1_a5s42"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dw3wf"]
+size = Vector2(33, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snnrc"]
+atlas = ExtResource("1_a5s42")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f10td"]
+atlas = ExtResource("1_a5s42")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3w25c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snnrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f10td")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="Node2D" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(47, 100)
+shape = SubResource("RectangleShape2D_dw3wf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(105, 3)
+sprite_frames = SubResource("SpriteFrames_3w25c")
+frame_progress = 0.704505
